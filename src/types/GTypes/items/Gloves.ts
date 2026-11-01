@@ -57,6 +57,7 @@ export interface GGlove {
   grades: [number, number, number, number];
   int?: number;
   mp?: number;
+  mp_reduction?: number;
   /** The full display name of an item. */
   name: string;
   output?: number;

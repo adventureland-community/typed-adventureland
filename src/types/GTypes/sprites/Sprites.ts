@@ -185,8 +185,13 @@ export type SpriteKey =
   | "lavaglass"
   | "rimedjinn"
   | "stormhead"
-  | "makeup120";
-export interface GSprite {
+  | "makeup120"
+  | "gargoyle"
+  | "ghoul"
+  | "horseman"
+  | "jackowalker"
+  | "zombies"
+  | "zombies_rise";export interface GSprite {
   rows: number;
   type?: string;
   columns: number;

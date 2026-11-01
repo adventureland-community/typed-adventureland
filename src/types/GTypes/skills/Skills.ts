@@ -139,8 +139,8 @@ export type SkillKey =
   | "shield_slam" // Shield Slam
   | "spotlight" // Spotlight
   | "superjump" // Super Jump
-  | "wiggle" // Wiggle;
-
+  | "wiggle" // Wiggle
+  | "sinisterlaugh"; // Sinister Laugh
 export interface GSkill {
   action?: string;
   apiercing?: number;
@@ -160,7 +160,10 @@ export interface GSkill {
   duration?: number;
   duration_max?: number;
   duration_min?: number;
+  /** Emotion / emote id played by this skill (e.g. Sinister Laugh). */
+  emote?: string;
   explanation?: string;
+  exclusive_condition?: ConditionKey;
   global?: boolean;
   heal?: boolean;
   hostile?: boolean;

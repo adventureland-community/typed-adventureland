@@ -117,6 +117,8 @@ export interface GOrb {
     rpiercing: number;
   };
   str?: number;
+  /** The tier of the item. */
+  tier?: number;
   /** The type of item, `shield`, `weapon`, `gloves`... */
   type: "orb";
   vit?: number;

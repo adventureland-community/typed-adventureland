@@ -90,25 +90,31 @@ export type ConditionKey =
   | "rimeshell" // Rime Shell
   | "sheltered" // Sheltered
   | "stonebreak" // Crumbling
-  | "sundered" // Sundered;
-
+  | "sundered" // Sundered
+  | "hexed" // Hexed
+  | "rising"; // Rising
 export interface GCondition {
   armor?: number;
   attr0?: string;
   aura?: boolean;
+  avoidance?: number;
   blocked?: boolean;
   buff?: boolean;
   can_move?: boolean;
   cap_reflection?: number;
   channel?: boolean;
+  cleansable?: boolean;
   courage?: number;
   damage?: number;
   debuff?: boolean;
+  defense?: string;
   dex?: number;
   duration?: number;
   duration_min?: number;
+  encouragement?: boolean;
   evasion?: number;
   explanation?: string;
+  for?: number;
   frequency?: number;
   frequencym?: number;
   gold?: number;

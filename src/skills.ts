@@ -1,7 +1,38 @@
-import { SkillKey } from "./G";
+import { ItemKey, SkillKey } from "./G";
+import type { ItemInfo } from "./items";
 import { Tuple } from "./types/GTypes/utils";
 
 export {}; // Augmentations for the global scope can only be directly nested in external modules or ambient module declarations.
+
+/** Resolved `use_skill("fishing"|"mining")` when the cast completes without failure. */
+export type GatherSkillResult = {
+  success: true;
+  /** `"fishing_success"` / `"mining_success"` on a bite/hit; `"*_none"` on a miss. */
+  response: "fishing_success" | "fishing_none" | "mining_success" | "mining_none";
+  place: "fishing" | "mining";
+  request_id: string;
+  /** True on a bite/hit; false when the cast completed with no catch (`*_none`). */
+  found: boolean;
+  /**
+   * Item key awarded on a successful gather. Omitted when the bag is full or the
+   * drop table rolled empty (even if `found` is true).
+   */
+  reward?: ItemKey;
+  /** Inventory slot of the awarded item when `reward` is present. */
+  num?: number;
+  /** Cached item snapshot when `reward` is present. */
+  item?: ItemInfo;
+  slot?: "mainhand";
+};
+
+export type GatherSkillFailure = {
+  failed: true;
+  success?: false;
+  response: "fishing_fail" | "mining_fail" | string;
+  place: "fishing" | "mining";
+  request_id: string;
+  reason?: string;
+};
 
 export type SkillKey_NoParameter = Extract<
   SkillKey,
@@ -14,19 +45,18 @@ export type SkillKey_NoParameter = Extract<
   | "darkblessing"
   | "dash"
   | "fanofknives"
-  | "fishing"
   | "hardshell"
   | "invis"
   | "light"
   | "massproduction"
   | "massproductionpp"
   | "mcourage"
-  | "mining"
   | "mshield"
   | "paladin_aura"
   | "partyheal"
   | "scare"
   | "selfheal"
+  | "sinisterlaugh"
   | "stomp"
   | "warcry"
 >;
@@ -144,6 +174,17 @@ declare global {
 
   function use_skill(name: SkillKey_NoParameter): Promise<unknown>;
   function use_skill(name: SkillKey_ItemNeeded): Promise<unknown>;
+
+  /**
+   * Fishing / mining wait for the gather outcome.
+   * `found` means a bite/hit; `reward` / `num` / `item` mean an item was actually awarded.
+   */
+  function use_skill(
+    name: "fishing" | "mining",
+    target?: SkillTarget,
+    extra_arg?: unknown,
+    timeout_ms?: number
+  ): Promise<GatherSkillResult>;
 
   // TODO: warp?
   // else if(name=="warp")

@@ -86,14 +86,16 @@ export type ItemInfo = {
   name: ItemKey;
 
   /**
-   * If this property is set, the item has a special modifier.
+   * Active title / special modifier (e.g. `"shiny"`). Only one is active at a time.
    */
   p?: ItemInfoPValues;
 
   /**
-   * Can also have theese apparently abtesting, firehazard, festive, critmonger, glitched, lucky, legacy, fast, gooped, stomped, shiny, superfast, sniper
+   * Title history. When an item becomes Shiny (or another title), the previous
+   * `p` is appended here via `add_item_property` so prior titles are remembered.
+   * Shiny remains the only active title (`p`).
    */
-  ps?: [string]; // TODO: figure out what it is
+  ps?: Array<ItemInfoPValues | string>;
 
   /** How many of this item we have. Set if the item is stackable. */
   q?: number;

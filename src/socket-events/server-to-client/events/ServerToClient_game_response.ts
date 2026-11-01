@@ -120,6 +120,22 @@ export type SkillSuccessGRDataObject = {
   in_progress?: true;
 };
 
+/**
+ * Fishing / mining bite-or-hit packet. When an item is awarded, includes
+ * `reward`, `num`, and a cached `item` snapshot; omit those when the bag is
+ * full or the drop table rolled empty.
+ * @see node/server.js gather completion + `js/runner_functions.js` `use_skill`
+ */
+export type GatherSkillSuccessGRDataObject = {
+  response: "data";
+  cevent: "fishing_success" | "mining_success";
+  slot: "mainhand";
+  request_id?: string;
+  reward?: ItemKey;
+  num?: number;
+  item?: ItemInfo;
+};
+
 export type ProjectileSkillGRDataObject = {
   response: "data";
   place: Extract<SkillKey, "attack" | "taunt" | "heal" | "curse" | "supershot">;
@@ -340,6 +356,7 @@ export type GameResponseDataObject =
   | CraftGRDataObject
   | DestroyGRDataObject
   | ExchangeInProgressGRDataObject
+  | GatherSkillSuccessGRDataObject
   | SkillSuccessGRDataObject
   | ProjectileSkillGRDataObject
   | DefeatedByMonsterGRDataObject

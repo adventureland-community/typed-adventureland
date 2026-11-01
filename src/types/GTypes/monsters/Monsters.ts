@@ -152,8 +152,12 @@ export type MonsterKey =
   | "manyeye" // Many Eye
   | "mimic" // Mimic
   | "paledino" // Pale Dino
-  | "rimedjinn" // Rime Djinn;
-
+  | "rimedjinn" // Rime Djinn
+  | "gargoyle" // Gargoyle
+  | "ghoul" // Ghoul
+  | "horseman" // Headless Horseman
+  | "jackowalker" // Jack-o Walker
+  | "zombie"; // Zombie
 export type MonsterName =
   | "Angel"
   | "Angry Chest"

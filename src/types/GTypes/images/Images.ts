@@ -223,8 +223,13 @@ export type ImageKey =
   | "/images/tiles/map/biocaves.png"
   | "/images/tiles/map/dreams-v3.png"
   | "/images/tiles/monsters/femaledjinn_1.png"
-  | "/images/cosmetics/makeup/makeup120_anim.png";
-export interface GImage {
+  | "/images/cosmetics/makeup/makeup120_anim.png"
+  | "/images/misc/horseman_c_1.png"
+  | "/images/tiles/monsters/gargoyle_shadow.png"
+  | "/images/tiles/monsters/jacko_a_1.png"
+  | "/images/tiles/monsters/mghoulA_1.png"
+  | "/images/tiles/monsters/mzombies_1.png"
+  | "/images/tiles/monsters/mzombies_ground_a_1.png";export interface GImage {
   width: number;
   type: string;
   height: number;

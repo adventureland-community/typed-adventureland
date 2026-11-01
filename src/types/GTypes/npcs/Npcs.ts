@@ -144,8 +144,8 @@ export type NpcKey =
   | "citizen21" // Brio
   | "citizen22" // Merrit
   | "dreamkeeper" // Dorr
-  | "pokerdealer" // Venn;
-
+  | "pokerdealer" // Venn
+  | "titlekeeper"; // Neris
 export type NpcName =
   | "Ace"
   | "Alia"
@@ -324,7 +324,8 @@ export type NpcRole =
   | "anniversary_crafter"
   | "cavalry"
   | "dreamkeeper"
-  | "pokerdealer";
+  | "pokerdealer"
+  | "titlekeeper";
 
 export interface GNpc {
   allow?: boolean;
@@ -337,6 +338,8 @@ export interface GNpc {
   };
   class?: ClassKey;
   color?: string;
+  /** Shell / gold cost for some service NPCs (e.g. titlekeeper). */
+  cost?: number;
   cx?: {
     face?: string;
     hair?: string;

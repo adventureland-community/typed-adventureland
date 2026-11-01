@@ -77,6 +77,8 @@ export interface GEarring {
   skin: EarringKey;
   speed?: number;
   str?: number;
+  /** The tier of the item. */
+  tier?: number;
   /** The type of item, `shield`, `weapon`, `gloves`... */
   type: "earring";
   vit?: number;

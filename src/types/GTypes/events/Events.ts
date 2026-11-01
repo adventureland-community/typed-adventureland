@@ -75,5 +75,12 @@ export interface GEvent {
   tricks?: Array<[number, string]>;
   ghost_time?: number;
   stamps?: { parcel?: number; laugh?: number };
+  /** Graveyard Rising: Gargoyle spawn `[x, y]`. */
+  gargoyle?: [number, number];
+  /** Graveyard Rising: headstone plot coordinates. */
+  graves?: Array<[number, number]>;
+  /** Graveyard Rising: `[delaySeconds, { monster: count }]` waves. */
+  waves?: Array<[number, Record<string, number>]>;
+  reveal?: number;
   [key: string]: unknown;
 }
