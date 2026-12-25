@@ -59,6 +59,8 @@ export type ItemInfo = {
   /** If item was gifted to you making your initial characters, sell value is 1 gold */
   gift?: 1;
 
+  /** True if the item is account-locked (cannot leave the account or stack with unlocked items). */
+  acl?: boolean;
   /** Checked to determine Ponty prices. */
   cash?: number;
 
@@ -86,14 +88,16 @@ export type ItemInfo = {
   name: ItemKey;
 
   /**
-   * If this property is set, the item has a special modifier.
+   * Active title / special modifier (e.g. `"shiny"`). Only one is active at a time.
    */
   p?: ItemInfoPValues;
 
   /**
-   * Can also have theese apparently abtesting, firehazard, festive, critmonger, glitched, lucky, legacy, fast, gooped, stomped, shiny, superfast, sniper
+   * Title history. When an item becomes Shiny (or another title), the previous
+   * `p` is appended here via `add_item_property` so prior titles are remembered.
+   * Neris (`set_item_title`) switches between saved titles.
    */
-  ps?: [string]; // TODO: figure out what it is
+  ps?: Array<ItemInfoPValues | string>;
 
   /** How many of this item we have. Set if the item is stackable. */
   q?: number;
@@ -140,6 +144,23 @@ export type InventoryUpgradeCompoundItemInfo = ItemInfo & {
   };
 };
 
+/**
+ * What a merchant wants in exchange for a listed item (item-for-item trade).
+ * A plain `ItemKey` string accepts any instance of that item.
+ * Missing `level` / `p` on the object form means any.
+ */
+export type TradeWant =
+  | ItemKey
+  | {
+      name: ItemKey;
+      /** Required upgrade/compound level; omit to accept any */
+      level?: number;
+      /** Required special modifier (e.g. shiny); omit to accept any */
+      p?: ItemInfoPValues | string;
+      /** Required quantity for stackables */
+      q?: number;
+    };
+
 export type TradeItemInfo = ItemInfo & {
   /** If true, the entity is buying this item */
   b?: boolean;
@@ -153,7 +174,16 @@ export type TradeItemInfo = ItemInfo & {
 
   /** If set, the item is for sale, or purchase */
   rid: string;
-  price: number;
+  /**
+   * Gold price when listing for gold / wishlist.
+   * Omitted (or unused) when the listing is an item-for-item {@link want} offer.
+   */
+  price?: number;
+  /**
+   * Item-for-item offer: the merchant wants this in exchange for the listed item
+   * (see {@link trade_offer} / {@link trade_swap}).
+   */
+  want?: TradeWant;
   gf?: string; // TODO figure out.
 };
 
@@ -161,9 +191,11 @@ export type TradeItemInfo = ItemInfo & {
 export type StatType =
   | "armor"
   | "attack"
+  | "damage"
   | "dex"
   | "for"
   | "frequency"
+  | "fzresistance"
   | "gold"
   | "xp"
   | "hp"

@@ -1,28 +1,92 @@
-import { SkillKey } from "./G";
+import { ItemKey, SkillKey } from "./G";
+import type { ItemInfo } from "./items";
 import { Tuple } from "./types/GTypes/utils";
 
 export {}; // Augmentations for the global scope can only be directly nested in external modules or ambient module declarations.
 
+/** Resolved `use_skill("fishing"|"mining")` when the cast completes without failure. */
+export type GatherSkillResult = {
+  success: true;
+  /** `"fishing_success"` / `"mining_success"` on a bite/hit; `"*_none"` on a miss. */
+  response: "fishing_success" | "fishing_none" | "mining_success" | "mining_none";
+  place: "fishing" | "mining";
+  request_id: string;
+  /** True on a bite/hit; false when the cast completed with no catch (`*_none`). */
+  found: boolean;
+  /**
+   * Item key awarded on a successful gather. Omitted when the bag is full or the
+   * drop table rolled empty (even if `found` is true).
+   */
+  reward?: ItemKey;
+  /** Inventory slot of the awarded item when `reward` is present. */
+  num?: number;
+  /** Cached item snapshot when `reward` is present. */
+  item?: ItemInfo;
+  slot?: "mainhand";
+};
+
+/** Resolved `use_skill("intervene", target)` result. */
+export type InterveneSkillResult = {
+  response: "data";
+  place: "intervene";
+  success: true;
+  /** Friendly player name who is now Warded. */
+  target: string;
+  /** Monster IDs that turned on you (up to 3, highest Attack first); may be empty. */
+  ids: string[];
+};
+
+/** Resolved `use_skill("command", target)` result. */
+export type CommandSkillResult = {
+  response: "data";
+  place: "command";
+  success: true;
+  /** Monster IDs that turned on you and became Compelled. */
+  ids: string[];
+};
+
+/** Resolved `use_skill("pull")` result. */
+export type PullSkillResult = {
+  response: "data";
+  place: "pull";
+  success: true;
+  /** Nearby monster IDs that turned on you and became Compelled; may be empty. */
+  ids: string[];
+};
+
+export type GatherSkillFailure = {
+  failed: true;
+  success?: false;
+  response: "fishing_fail" | "mining_fail" | string;
+  place: "fishing" | "mining";
+  request_id: string;
+  reason?: string;
+};
+
 export type SkillKey_NoParameter = Extract<
   SkillKey,
+  | "aether_shield"
   | "agitate"
   | "alchemy"
+  | "beacon_of_resolve"
   | "charge"
   | "cleave"
   | "darkblessing"
   | "dash"
-  | "fishing"
+  | "fanofknives"
   | "hardshell"
   | "invis"
   | "light"
   | "massproduction"
   | "massproductionpp"
   | "mcourage"
-  | "mining"
   | "mshield"
+  | "paladin_aura"
   | "partyheal"
+  | "pull"
   | "scare"
   | "selfheal"
+  | "sinisterlaugh"
   | "stomp"
   | "warcry"
 >;
@@ -31,12 +95,17 @@ export type SkillKey_TargetParameter = Extract<
   SkillKey,
   | "4fingers"
   | "absorb"
+  | "arcane_needle"
   | "attack"
   | "burst"
   | "charm"
+  | "cleansing_light"
+  | "command"
   | "curse"
+  | "guardians_oath"
   | "heal"
   | "huntersmark"
+  | "intervene"
   | "magiport"
   | "mentalburst"
   | "mluck"
@@ -47,6 +116,7 @@ export type SkillKey_TargetParameter = Extract<
   | "quickstab"
   | "reflection"
   | "rspeed"
+  | "shield_slam"
   | "smash"
   | "snowball"
   | "supershot"
@@ -128,6 +198,13 @@ declare global {
   // mtangle but it seems like it's a monster ability, and not a skill, type is monster
   // TODO: G.skills[name].target can be `true`, `"player"` or `"monster"`.
 
+  /** Paladin Intervene (lv 60): pull up to 3 monsters off a friendly player and grant them Warded. */
+  function use_skill(name: "intervene", target?: SkillTarget): Promise<InterveneSkillResult>;
+  /** Paladin Command (Verdict Hammer): turn one idle or ally-attacking monster onto you (Compelled). */
+  function use_skill(name: "command", target?: SkillTarget): Promise<CommandSkillResult>;
+  /** Paladin Pull (Lodestar Aegis): turn all nearby monsters attacking friendly players onto you (Compelled). */
+  function use_skill(name: "pull"): Promise<PullSkillResult>;
+
   /**
    * Skills expecting a target will default to the current target if none is explicitely specified.
    */
@@ -136,6 +213,17 @@ declare global {
 
   function use_skill(name: SkillKey_NoParameter): Promise<unknown>;
   function use_skill(name: SkillKey_ItemNeeded): Promise<unknown>;
+
+  /**
+   * Fishing / mining wait for the gather outcome.
+   * `found` means a bite/hit; `reward` / `num` / `item` mean an item was actually awarded.
+   */
+  function use_skill(
+    name: "fishing" | "mining",
+    target?: SkillTarget,
+    extra_arg?: unknown,
+    timeout_ms?: number
+  ): Promise<GatherSkillResult>;
 
   // TODO: warp?
   // else if(name=="warp")

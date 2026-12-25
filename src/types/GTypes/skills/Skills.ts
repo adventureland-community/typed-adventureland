@@ -4,8 +4,9 @@ import type { DismantleKey } from "../dismantle/Dismantle";
 import type { ItemKey } from "../items/index";
 import type { ProjectileKey } from "../projectiles/Projectiles";
 import type { ThrowKey } from "../items/Throw";
-import type { WeaponType } from "../items/index";
+import type { WeaponType, OffhandType } from "../items/index";
 import type { StatType } from "../../../items";
+import type { Attribute } from "../../../entities/attributes";
 import type { DamageType, SlotType } from "../../../entity";
 
 export type SkillKey =
@@ -29,7 +30,7 @@ export type SkillKey =
   | "darkblessing" // Dark Blessing
   | "dash" // Dash
   | "deepfreeze" // Deepfreeze
-  | "emotion" // Emotion
+  | "emotion" // Random Emote
   | "energize" // Energize
   | "entangle" // Entangle
   | "esc" // ESC
@@ -111,26 +112,68 @@ export type SkillKey =
   | "weakness_aura" // Weakness
   | "xpower" // Power
   | "zap" // Zap
-  | "zapperzap"; // Zap
+  | "zapperzap" // Zap
+  | "aether_shield" // Aether Shield
+  | "arcane_needle" // Arcane Needle
+  | "beacon_of_resolve" // Beacon of Resolve
+  | "boop" // Boop
+  | "cleansing_light" // Cleansing Light
+  | "drop_egg" // Drop Egg
+  | "fanofknives" // Fan of Knives
+  | "fart" // Fart
+  | "guardians_oath" // Guardian's Oath
+  | "headwiggle" // Head Wiggle
+  | "hearts_single" // Rising Hearts
+  | "highfive" // High Five
+  | "ikissyou" // I Kiss You
+  | "joy" // Joy
+  | "jump" // Jump
+  | "makeawish" // Make a Wish
+  | "massexchange" // Mass Exchange
+  | "massexchangepp" // Mass Exchange++
+  | "mirrordance" // Mirror Disco
+  | "paladin_aura" // Paladin Aura
+  | "pocketstorm" // Pocket Storm
+  | "rimeshatter" // Rime Shatter
+  | "rimeshell" // Rime Shell
+  | "shelter" // Shelter
+  | "shield_slam" // Shield Slam
+  | "spotlight" // Spotlight
+  | "superjump" // Super Jump
+  | "wiggle" // Wiggle
+  | "sinisterlaugh" // Sinister Laugh
+  | "command" // Command
+  | "intervene" // Intervene
+  | "pull"; // Pull
 
 export interface GSkill {
   action?: string;
   apiercing?: number;
+  armor_cap?: number;
+  armor_multiplier?: number;
   aura?: boolean;
   class?: ClassKey[];
   code?: boolean | string;
   complementary?: string;
   condition?: ConditionKey;
+  /** Extra pure damage per eligible buff/debuff removed (Purify). */
+  condition_damage?: number;
   consume?: ItemKey;
   cooldown?: number;
+  cooldown_group?: string;
   cooldown_multiplier?: number;
   damage?: number;
   damage_multiplier?: number;
   damage_type?: DamageType;
+  default_state?: string;
   duration?: number;
   duration_max?: number;
   duration_min?: number;
+  /** Emotion / emote id played by this skill (e.g. Sinister Laugh). */
+  emote?: string;
   explanation?: string;
+  exclusive_condition?: ConditionKey;
+  fixed_range?: boolean;
   global?: boolean;
   heal?: boolean;
   hostile?: boolean;
@@ -138,15 +181,22 @@ export interface GSkill {
   kill_buff?: ConditionKey;
   level?: number;
   levels?: Array<[number, number]>;
+  link_range?: number;
   list?: boolean;
   max?: number;
+  max_targets?: number;
   merchant_use?: boolean;
+  monster?: boolean;
   monsters?: boolean;
   mp?: number;
+  mp_return_levels?: Array<[number, number]>;
   multi?: boolean;
   name: string;
   negative?: [DismantleKey];
+  no_reflection?: boolean;
+  no_self?: boolean;
   nprop?: [SkillKey, string];
+  offhand_type?: OffhandType;
   output?: number;
   party?: boolean;
   passive?: boolean;
@@ -158,15 +208,30 @@ export interface GSkill {
   range?: number;
   range_bonus?: number;
   range_multiplier?: number;
+  rank_levels?: number[];
   ratio?: number;
   requirements?: Partial<Record<StatType, number>>;
   reuse_cooldown?: number;
+  rpiercing?: number;
   set_speed?: number;
   share?: SkillKey;
   skin?: string;
   skins?: [string, string, string];
   slot?: Array<[SlotType, ItemKey]>;
+  /** Cap on Rogue-stack bonus damage (Purify). */
+  stack_bonus_cap?: number;
+  /** Pure damage per Rogue stack on the target (Purify). */
+  stack_damage?: number;
+  states?: Record<
+    string,
+    {
+      name: string;
+      condition: ConditionKey;
+      values: Partial<Record<StatType | Attribute, number[]>>;
+    }
+  >;
   target?: boolean | string;
+  targets?: number;
   toggle?: boolean;
   type?: string;
   ui?: boolean;

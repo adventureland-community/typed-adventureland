@@ -14,6 +14,7 @@ export type Attribute =
   | "crit"
   | "critdamage"
   | "cuteness"
+  | "damage"
   | "dex"
   | "dreturn"
   | "evasion"

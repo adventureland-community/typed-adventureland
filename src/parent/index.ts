@@ -1,7 +1,8 @@
 import { BankPacksInfos } from "../bank";
 import { CharacterEntityCXInfos } from "../entities/character-entity";
 import { CharacterEntity, MonsterEntity, NpcEntity, TradeSlotType } from "../entity";
-import { PartyCharacter } from "../functions";
+import { PartyCharacter, SetItemTitleResult } from "../functions";
+import { ItemInfo, ItemInfoPValues } from "../items";
 import {
   ClassKey,
   GDropList,
@@ -99,12 +100,18 @@ declare global {
     start_runner(): void;
     stop_runner(): void;
 
-    /** The response is given via game.on('api_response',function(data){ where data.type is equal to for example merchants */
+    /**
+     * POST `/api/{method}`. Live always returns a Promise of the HTTP body
+     * (`infs` are stripped and also emitted on `game.on("api_response", …)`).
+     * @example
+     * const bank = await parent.api_call("load_bank");
+     * parent.api_call("pull_merchants");
+     */
     api_call<K extends keyof ApiCalls = keyof ApiCalls>(
       call: K,
-      arg1?: {},
+      arg1?: Record<string, unknown>,
       arg2?: ApiCallRArgs<K>
-    ): void;
+    ): Promise<ApiCalls[K]>;
 
     /**
      * Joins a giveaway for the specified item
@@ -124,6 +131,11 @@ declare global {
     render_computer(): string | undefined;
 
     open_chest(id: string | number): Promise<void>;
+    set_item_title(
+      num: number,
+      title: ItemInfoPValues | string,
+      seen?: ItemInfo | null
+    ): Promise<SetItemTitleResult>;
     d_text(message: string, entity: CharacterEntity, args?: { color: string }): void;
 
     X: {

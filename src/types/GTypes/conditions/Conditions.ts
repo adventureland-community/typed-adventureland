@@ -56,6 +56,7 @@ export type ConditionKey =
   | "shocked" // Shocked
   | "sleeping" // Sleeping
   | "slowness" // Slowness
+  | "spooked" // Spooked!
   | "stack" // Pure Damage
   | "stoned" // Stoned
   | "stunned" // Stunned
@@ -67,25 +68,56 @@ export type ConditionKey =
   | "withdrawal" // Withdrawal
   | "woven" // Woven
   | "xpower" // Power
-  | "xshotted"; // X-Shot
+  | "xshotted" // X-Shot
+  | "aether_shield" // Aether Shield
+  | "anniversary_kiss" // Anniversary Kiss
+  | "anniversary_visit" // Anniversary Visit
+  | "beacon_of_resolve" // Beacon of Resolve
+  | "encouragement_lonewolf" // Lone Wolf
+  | "encouragement_new" // New Player
+  | "encouragement_returning" // Welcome Back
+  | "exposed" // Exposed
+  | "frenzied" // Primal Frenzy
+  | "guardians_oath" // Guardian's Oath
+  | "massexchange" // Mass exchange
+  | "massexchangepp" // Mass exchange++
+  | "paladin_aura_bulwark" // Aura of the Bulwark
+  | "paladin_aura_sanctuary" // Aura of Sanctuary
+  | "paladin_aura_warding" // Aura of Warding
+  | "paladin_aura_zeal" // Aura of Zeal
+  | "realmfatigue" // Realm Fatigue
+  | "rimeexposed" // Cracked Shell
+  | "rimeshell" // Rime Shell
+  | "sheltered" // Sheltered
+  | "stonebreak" // Crumbling
+  | "sundered" // Sundered
+  | "hexed" // Hexed
+  | "rising" // Rising
+  | "compelled" // Compelled
+  | "warded"; // Warded
 
 export interface GCondition {
   armor?: number;
   attr0?: string;
   aura?: boolean;
+  avoidance?: number;
   blocked?: boolean;
   buff?: boolean;
   can_move?: boolean;
   cap_reflection?: number;
   channel?: boolean;
+  cleansable?: boolean;
   courage?: number;
   damage?: number;
   debuff?: boolean;
+  defense?: string;
   dex?: number;
   duration?: number;
   duration_min?: number;
+  encouragement?: boolean;
   evasion?: number;
   explanation?: string;
+  for?: number;
   frequency?: number;
   frequencym?: number;
   gold?: number;
@@ -104,6 +136,7 @@ export interface GCondition {
   output?: number;
   pcourage?: number;
   persistent?: boolean;
+  phases?: Array<[number, number, number]>;
   potionsm?: number;
   reflection?: number;
   resistance?: number;

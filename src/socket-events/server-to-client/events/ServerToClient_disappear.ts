@@ -66,6 +66,20 @@ export type ServerToClient_disappear_not_there = {
   reason: "not_there";
 };
 
+/** Frozen Reindeer healed and flew off. */
+export type ServerToClient_disappear_rescued = {
+  id: string;
+  reason: "rescued";
+  luckm?: number;
+  points?: Record<string, number>;
+};
+
+/** Seasonal NPC removed from the map. */
+export type ServerToClient_disappear_left = {
+  id: string;
+  reason: "left";
+};
+
 export type ServerToClient_disappear =
   | ServerToClient_disappear_blink
   | ServerToClient_disappear_invis
@@ -73,4 +87,6 @@ export type ServerToClient_disappear =
   | ServerToClient_disappear_magiport
   | ServerToClient_disappear_door
   | ServerToClient_disappear_town
-  | ServerToClient_disappear_not_there;
+  | ServerToClient_disappear_not_there
+  | ServerToClient_disappear_rescued
+  | ServerToClient_disappear_left;

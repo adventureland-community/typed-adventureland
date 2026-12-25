@@ -178,9 +178,20 @@ export type SpriteKey =
   | "wolf1"
   | "wolf2"
   | "xschar2"
-  | "xxschar2";
-
-export interface GSprite {
+  | "xxschar2"
+  | "aniv2"
+  | "cavechest"
+  | "jubchan"
+  | "lavaglass"
+  | "rimedjinn"
+  | "stormhead"
+  | "makeup120"
+  | "gargoyle"
+  | "ghoul"
+  | "horseman"
+  | "jackowalker"
+  | "zombies"
+  | "zombies_rise";export interface GSprite {
   rows: number;
   type?: string;
   columns: number;

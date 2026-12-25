@@ -211,9 +211,25 @@ export type ImageKey =
   | "/images/tiles/monsters/stompy3.png"
   | "/images/tiles/monsters/tiger.png"
   | "/images/tiles/monsters/tinyfairies.png"
-  | "/images/tiles/monsters/vampire2d.png";
-
-export interface GImage {
+  | "/images/tiles/monsters/vampire2d.png"
+  | "/images/cosmetics/hats/aniv2_anim.png"
+  | "/images/cosmetics/makeup/lavaglass_anim.png"
+  | "/images/cosmetics/makeup/stormhead_anim.png"
+  | "/images/tiles/characters/jubchan_1.png"
+  | "/images/tiles/items/cave-chest.png"
+  | "/images/tiles/items/items_40_remastered.png"
+  | "/images/tiles/items/raw_items.png"
+  | "/images/tiles/items/teasers.png"
+  | "/images/tiles/map/biocaves.png"
+  | "/images/tiles/map/dreams-v3.png"
+  | "/images/tiles/monsters/femaledjinn_1.png"
+  | "/images/cosmetics/makeup/makeup120_anim.png"
+  | "/images/misc/horseman_c_1.png"
+  | "/images/tiles/monsters/gargoyle_shadow.png"
+  | "/images/tiles/monsters/jacko_a_1.png"
+  | "/images/tiles/monsters/mghoulA_1.png"
+  | "/images/tiles/monsters/mzombies_1.png"
+  | "/images/tiles/monsters/mzombies_ground_a_1.png";export interface GImage {
   width: number;
   type: string;
   height: number;

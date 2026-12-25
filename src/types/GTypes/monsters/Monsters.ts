@@ -132,8 +132,32 @@ export type MonsterKey =
   | "xmagen" // Mage
   | "xmagex" // Dark Mage
   | "xscorpion" // Scorpion
-  | "zapper0"; // Zapper
-
+  | "zapper0" // Zapper
+  | "cave_bat" // Cave Bat
+  | "cave_broodmother" // Amber Broodmother
+  | "cave_crab" // Cave Crab
+  | "cave_darkmage" // Dark Mage
+  | "cave_guard" // Cave Guard
+  | "cave_lockbreaker" // Lockbreaker
+  | "cave_mothkeeper" // Moth Keeper
+  | "cave_npc" // Cave Traveler
+  | "cave_rat" // Cave Rat
+  | "cave_rogue" // Cornered Rogue
+  | "cave_scorpion" // Cave Scorpion
+  | "cave_sentinel" // Counterweight Sentinel
+  | "cave_snake" // Cave Snake
+  | "cave_spider" // Cave Spider
+  | "cave_wolf" // Cave Wolf
+  | "kobold" // Kobold
+  | "manyeye" // Many Eye
+  | "mimic" // Mimic
+  | "paledino" // Pale Dino
+  | "rimedjinn" // Rime Djinn
+  | "gargoyle" // Gargoyle
+  | "ghoul" // Ghoul
+  | "horseman" // Headless Horseman
+  | "jackowalker" // Jack-o Walker
+  | "zombie"; // Zombie
 export type MonsterName =
   | "Angel"
   | "Angry Chest"
@@ -237,7 +261,31 @@ export type MonsterName =
   | "Water Spirit"
   | "White Wolf"
   | "Wild Boar"
-  | "Zapper";
+  | "Zapper"
+  | "Amber Broodmother"
+  | "Cave Bat"
+  | "Cave Crab"
+  | "Cave Guard"
+  | "Cave Rat"
+  | "Cave Scorpion"
+  | "Cave Snake"
+  | "Cave Spider"
+  | "Cave Traveler"
+  | "Cave Wolf"
+  | "Cornered Rogue"
+  | "Counterweight Sentinel"
+  | "Kobold"
+  | "Lockbreaker"
+  | "Many Eye"
+  | "Mimic"
+  | "Moth Keeper"
+  | "Pale Dino"
+  | "Rime Djinn"
+  | "Gargoyle"
+  | "Ghoul"
+  | "Headless Horseman"
+  | "Jack-o Walker"
+  | "Zombie";
 
 export type GMonsterAbilities = {
   anger?: {
@@ -296,6 +344,14 @@ export type GMonsterAbilities = {
   putrid?: {
     curse: boolean;
     poison: boolean;
+  };
+  rimeshell?: {
+    break_fraction: number;
+    duration: number;
+    exposed_duration: number;
+    range: number;
+    targets: number;
+    threshold: number;
   };
   self_healing?: {
     cooldown: number;
@@ -402,6 +458,13 @@ export interface GMonster {
   range: number;
   rbuff?: ConditionKey;
   reflection?: number;
+  /** Frozen Reindeer Rescue tuning (Holiday Season). */
+  rescue?: {
+    start: number;
+    drain: number;
+    floor: number;
+    color: string;
+  };
   resistance?: number;
   respawn: number;
   respawn_as?: MonsterKey;

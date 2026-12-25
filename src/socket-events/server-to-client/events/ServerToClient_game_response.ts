@@ -1,7 +1,7 @@
 import { BankPackTypeItemsOnly } from "../../../bank";
 import { SlotType } from "../../../entity";
 import { ItemKey, MonsterKey, SkillKey } from "../../../G";
-import { ItemInfo } from "../../../items";
+import { ItemInfo, ItemInfoPValues } from "../../../items";
 import { ServerToClient_action_projectile } from "./ServerToClient_action";
 
 export type AttackFailedGRDataObject = {
@@ -19,6 +19,13 @@ export type BankOperationGRDataObject = {
   success?: true;
 };
 
+/** Gold deposit/withdraw deferred bank success payloads. */
+export type BankGoldMoveGRDataObject = {
+  response: "bank_store" | "bank_withdraw";
+  gold: number;
+  cevent?: true;
+};
+
 /** When you try to enter the bank, but another one of your characters is already inside. */
 export type BankOPXGRDataObject = {
   response: "bank_opx";
@@ -34,8 +41,29 @@ export type BankSwapGRDataObject = {
   success: true;
   inv: number;
   pack: BankPackTypeItemsOnly;
-  str: number
-}
+  str: number;
+};
+
+/** Gold unlock settles on deferred `bank` + this game_response; shells emit this after purchase. */
+export type BankNewPackGRDataObject = {
+  response: "bank_new_pack";
+  pack: BankPackTypeItemsOnly;
+  gold?: number;
+  shells?: number;
+  request_id?: string;
+  success?: true;
+  cevent?: true | "bank_new_pack";
+};
+
+export type BankNewPackFailedGRDataObject = {
+  response: "bank_new_pack_failed";
+  pack: BankPackTypeItemsOnly;
+  shells?: number;
+  request_id?: string;
+  failed: true;
+  reason?: string;
+  cevent?: "bank_new_pack_failed";
+};
 
 export type BankRestrictionsGRDataObject = {
   response: "bank_restrictions";
@@ -90,6 +118,22 @@ export type SkillSuccessGRDataObject = {
   place: Exclude<SkillKey, "attack" | "taunt" | "heal" | "curse" | "supershot">;
   success: boolean;
   in_progress?: true;
+};
+
+/**
+ * Fishing / mining bite-or-hit packet. When an item is awarded, includes
+ * `reward`, `num`, and a cached `item` snapshot; omit those when the bag is
+ * full or the drop table rolled empty.
+ * @see node/server.js gather completion + `js/runner_functions.js` `use_skill`
+ */
+export type GatherSkillSuccessGRDataObject = {
+  response: "data";
+  cevent: "fishing_success" | "mining_success";
+  slot: "mainhand";
+  request_id?: string;
+  reward?: ItemKey;
+  num?: number;
+  item?: ItemInfo;
 };
 
 export type ProjectileSkillGRDataObject = {
@@ -303,6 +347,76 @@ export type UpgradeCompoundGRDataObject = {
   num: number;
 };
 
+export type ItemTitleFailureReason =
+  | "invalid"
+  | "cant_in_bank"
+  | "distance"
+  | "no_item"
+  | "item_blocked"
+  | "item_changed"
+  | "gold_not_enough"
+  | "title_not_unlocked"
+  | string;
+
+export type ItemTitleGRDataObject =
+  | {
+      response: "data";
+      place: "item_title";
+      success: true;
+      num: number;
+      title: ItemInfoPValues | string;
+      cost: number;
+      changed: boolean;
+    }
+  | {
+      response: "data";
+      place: "item_title";
+      failed: true;
+      reason: ItemTitleFailureReason;
+    };
+
+export type ShellPurchaseGRDataObject =
+  | {
+      response: "shell_purchase_complete";
+      place?: "buy_with_cash";
+      success?: true;
+      name: ItemKey;
+      quantity: number;
+      request_id?: string;
+      cost: number;
+    }
+  | {
+      response: "shell_purchase_failed";
+      place?: "buy_with_cash";
+      failed?: true;
+      reason: string;
+      name: ItemKey;
+      quantity: number;
+      request_id?: string;
+    };
+
+export type PaladinPullGRDataObject =
+  | {
+      response: "data";
+      place: "intervene";
+      success: true;
+      target: string;
+      ids: string[];
+    }
+  | {
+      response: "data";
+      place: "command" | "pull";
+      success: true;
+      ids: string[];
+    }
+  | {
+      response: "invalid_target" | "non_friendly_target" | "no_target";
+      place: "intervene" | "command" | "pull";
+      failed: true;
+      reason?: string;
+      id?: string;
+    };
+
 export type GameResponseDataObject =
   | AttackFailedGRDataObject
   | BankOPXGRDataObject
@@ -312,6 +426,7 @@ export type GameResponseDataObject =
   | CraftGRDataObject
   | DestroyGRDataObject
   | ExchangeInProgressGRDataObject
+  | GatherSkillSuccessGRDataObject
   | SkillSuccessGRDataObject
   | ProjectileSkillGRDataObject
   | DefeatedByMonsterGRDataObject
@@ -342,10 +457,22 @@ export type GameResponseDataObject =
   | ExchangeNotEnoughGRDataObject
   | UpgradeCompoundGRDataObject
   | BankOperationGRDataObject
-  | BankSwapGRDataObject;
+  | BankGoldMoveGRDataObject
+  | BankSwapGRDataObject
+  | BankNewPackGRDataObject
+  | BankNewPackFailedGRDataObject
+  | ItemTitleGRDataObject
+  | ShellPurchaseGRDataObject
+  | PaladinPullGRDataObject;
 
 export type GameResponseDataString =
   | "bank_restrictions"
+  /** Pack already unlocked when calling `open_bank_pack` / bank unlock */
+  | "already_unlocked"
+  /** Another bank operation is in progress (e.g. shell unlock) */
+  | "bank_opi"
+  /** Must be inside the bank for this action */
+  | "only_in_bank"
   /** When you attempt to place a bet while after you drank an xshot */
   | "bet_xshot"
   /** When you attempt to blink to a spot you can't reach. */
@@ -412,6 +539,12 @@ export type GameResponseDataString =
   /** When you try to sell an item to another merchant, but there's no space on that merchant */
   | "trade_bspace"
   | "trade_get_closer"
+  /** Item-for-item listing was refused (invalid/missing want) */
+  | "trade_offer_invalid"
+  /** Item given for a trade offer does not match the merchant's want */
+  | "trade_swap_match"
+  /** Not enough inventory space to complete an item-for-item trade swap */
+  | "trade_swap_space"
   /** When you try to enter a dungeon, but you don't have a key */
   | "transport_cant_item"
   /** When you try to go through a door you haven't unlocked yet (e.g. lower bank) */
