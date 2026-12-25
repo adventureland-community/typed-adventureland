@@ -158,6 +158,7 @@ export type MonsterKey =
   | "horseman" // Headless Horseman
   | "jackowalker" // Jack-o Walker
   | "zombie"; // Zombie
+
 export type MonsterName =
   | "Angel"
   | "Angry Chest"

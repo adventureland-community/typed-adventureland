@@ -35,17 +35,21 @@ function listTsFiles(dir: string): string[] {
   return out;
 }
 
-function parseKeyUnion(text: string): { name: string; members: Member[]; block: string } | null {
-  const m = text.match(/export type (\w+Key) =\n((?:\s*\|[^\n]+\n)+)/);
+function parseKeyUnion(
+  text: string
+): { name: string; members: Member[]; block: string; eol: string; trailingEol: string } | null {
+  const m = text.match(/export type (\w+Key) =(\r?\n)((?:\s*\|[^\r\n]+(?:\r?\n|$))+)/);
   if (!m) {
     return null;
   }
 
   const name = m[1];
+  const eol = m[2];
   const block = m[0];
+  const trailingEol = block.endsWith(eol) ? eol : "";
   const members: Member[] = [];
 
-  for (const line of m[2].split("\n")) {
+  for (const line of m[3].split(/\r?\n/)) {
     const lm = line.match(/^\s*\|\s*"([^"]+)"(.*)$/);
     if (!lm) {
       continue;
@@ -56,10 +60,10 @@ function parseKeyUnion(text: string): { name: string; members: Member[]; block: 
     members.push({ value, comment, raw: line.replace(/;?\s*$/, "") });
   }
 
-  return { name, members, block };
+  return { name, members, block, eol, trailingEol };
 }
 
-function mergeKeyUnions(srcText: string, genText: string): { text: string; added: string[] } {
+export function mergeKeyUnions(srcText: string, genText: string): { text: string; added: string[] } {
   const srcUnion = parseKeyUnion(srcText);
   const genUnion = parseKeyUnion(genText);
 
@@ -75,7 +79,7 @@ function mergeKeyUnions(srcText: string, genText: string): { text: string; added
   }
 
   // Drop trailing semicolon on previous last member, append new members, end with ;
-  const srcLines = srcUnion.block.split("\n");
+  const srcLines = srcUnion.block.split(/\r?\n/);
   // Find last member line index inside block
   let lastMemberIdx = -1;
   for (let i = 0; i < srcLines.length; i++) {
@@ -94,11 +98,13 @@ function mergeKeyUnions(srcText: string, genText: string): { text: string; added
     return `  | "${m.value}"${isLast ? ";" : ""}${comment}`;
   });
 
-  // Ensure previous last member has no semicolon; new last has semicolon
-  const mergedBlock = [...srcLines.slice(0, lastMemberIdx + 1), ...newLines].join("\n");
+  // Ensure previous last member has no semicolon; new last has semicolon and keeps trailing EOL
+  const mergedBlock =
+    [...srcLines.slice(0, lastMemberIdx + 1), ...newLines].join(srcUnion.eol) +
+    srcUnion.trailingEol;
 
   return {
-    text: srcText.replace(srcUnion.block, mergedBlock),
+    text: srcText.replace(srcUnion.block, () => mergedBlock),
     added: addedMembers.map((m) => m.value),
   };
 }
@@ -240,4 +246,6 @@ function main() {
   console.log("Hand-strengthened interfaces were preserved. Add reported props manually with strong types.");
 }
 
-main();
+if (require.main === module) {
+  main();
+}
