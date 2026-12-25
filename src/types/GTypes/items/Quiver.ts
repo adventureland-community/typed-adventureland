@@ -7,7 +7,8 @@ export type QuiverKey =
   | "quiver" // Quiver
   | "stormquiver" // Storm Quiver
   | "t2quiver" // Agile Quiver
-  | "thistlequiver"; // Thistle Quiver
+  | "thistlequiver" // Thistle Quiver
+  | "frostquiver"; // Frostfeather Quiver
 
 export interface GQuiver {
   a?: boolean;
@@ -17,6 +18,7 @@ export interface GQuiver {
   attr0?: number;
   /** An array of classes that can use this item. */
   class?: [ClassKey, ClassKey];
+  crit?: number;
   cx?: {
     accent: string;
   };
@@ -51,6 +53,7 @@ export interface GQuiver {
     apiercing?: number;
     armor: number;
     attr0?: number;
+    crit?: number;
     dex: number;
     explosion?: number;
     range: number;

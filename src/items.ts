@@ -59,6 +59,8 @@ export type ItemInfo = {
   /** If item was gifted to you making your initial characters, sell value is 1 gold */
   gift?: 1;
 
+  /** True if the item is account-locked (cannot leave the account or stack with unlocked items). */
+  acl?: boolean;
   /** Checked to determine Ponty prices. */
   cash?: number;
 
@@ -93,7 +95,7 @@ export type ItemInfo = {
   /**
    * Title history. When an item becomes Shiny (or another title), the previous
    * `p` is appended here via `add_item_property` so prior titles are remembered.
-   * Shiny remains the only active title (`p`).
+   * Neris (`set_item_title`) switches between saved titles.
    */
   ps?: Array<ItemInfoPValues | string>;
 
@@ -189,9 +191,11 @@ export type TradeItemInfo = ItemInfo & {
 export type StatType =
   | "armor"
   | "attack"
+  | "damage"
   | "dex"
   | "for"
   | "frequency"
+  | "fzresistance"
   | "gold"
   | "xp"
   | "hp"

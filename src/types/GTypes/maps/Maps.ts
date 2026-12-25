@@ -140,6 +140,7 @@ export interface GMap {
     random?: boolean;
     roam?: boolean;
     radius?: number;
+    season?: EventKey | string;
     stype?: string;
     special?: boolean;
     type: MonsterKey;
@@ -153,6 +154,7 @@ export interface GMap {
     name?: string;
     boundary?: [number, number, number, number];
     positions?: [[number, number], [number, number, number]];
+    season?: EventKey | string;
   }>;
   old_monsters?: Tuple<
     {

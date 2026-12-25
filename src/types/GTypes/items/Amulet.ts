@@ -23,7 +23,8 @@ export type AmuletKey =
   | "t2dexamulet" // Amulet of the Stubborn Ranger
   | "t2intamulet" // Amulet of the Fierce Mage
   | "t2stramulet" // Amulet of the Eager Warrior
-  | "warmscarf"; // Warm Scarf
+  | "warmscarf" // Warm Scarf
+  | "jinglebell"; // Sleighbell Charm
 
 export interface GAmulet {
   a?: boolean;
@@ -97,6 +98,7 @@ export interface GAmulet {
   set?: SetKey;
   /** The skin of the item. */
   skin: AmuletKey;
+  speed?: number;
   str?: number;
   /** The type of item, `shield`, `weapon`, `gloves`... */
   type: "amulet";

@@ -38,6 +38,8 @@ export interface GEvent {
   type: string;
   /** Present on timed joinable / seasonal events; omitted for open-ended seasons like anniversary. */
   duration?: number;
+  /** Bonus percentage on Shells purchases while this season runs (e.g. `25`). */
+  extra_shells?: number;
   /** When true, CODE may `join(name)` / `smart_move` via the join path. */
   join?: boolean;
   /** Season flag this event belongs to (e.g. `"halloween"`). */

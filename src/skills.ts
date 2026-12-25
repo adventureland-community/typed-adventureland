@@ -25,6 +25,35 @@ export type GatherSkillResult = {
   slot?: "mainhand";
 };
 
+/** Resolved `use_skill("intervene", target)` result. */
+export type InterveneSkillResult = {
+  response: "data";
+  place: "intervene";
+  success: true;
+  /** Friendly player name who is now Warded. */
+  target: string;
+  /** Monster IDs that turned on you (up to 3, highest Attack first); may be empty. */
+  ids: string[];
+};
+
+/** Resolved `use_skill("command", target)` result. */
+export type CommandSkillResult = {
+  response: "data";
+  place: "command";
+  success: true;
+  /** Monster IDs that turned on you and became Compelled. */
+  ids: string[];
+};
+
+/** Resolved `use_skill("pull")` result. */
+export type PullSkillResult = {
+  response: "data";
+  place: "pull";
+  success: true;
+  /** Nearby monster IDs that turned on you and became Compelled; may be empty. */
+  ids: string[];
+};
+
 export type GatherSkillFailure = {
   failed: true;
   success?: false;
@@ -54,6 +83,7 @@ export type SkillKey_NoParameter = Extract<
   | "mshield"
   | "paladin_aura"
   | "partyheal"
+  | "pull"
   | "scare"
   | "selfheal"
   | "sinisterlaugh"
@@ -70,10 +100,12 @@ export type SkillKey_TargetParameter = Extract<
   | "burst"
   | "charm"
   | "cleansing_light"
+  | "command"
   | "curse"
   | "guardians_oath"
   | "heal"
   | "huntersmark"
+  | "intervene"
   | "magiport"
   | "mentalburst"
   | "mluck"
@@ -165,6 +197,13 @@ declare global {
   // Object.entries(G.skills).filter(([x,y]) => y.target)
   // mtangle but it seems like it's a monster ability, and not a skill, type is monster
   // TODO: G.skills[name].target can be `true`, `"player"` or `"monster"`.
+
+  /** Paladin Intervene (lv 60): pull up to 3 monsters off a friendly player and grant them Warded. */
+  function use_skill(name: "intervene", target?: SkillTarget): Promise<InterveneSkillResult>;
+  /** Paladin Command (Verdict Hammer): turn one idle or ally-attacking monster onto you (Compelled). */
+  function use_skill(name: "command", target?: SkillTarget): Promise<CommandSkillResult>;
+  /** Paladin Pull (Lodestar Aegis): turn all nearby monsters attacking friendly players onto you (Compelled). */
+  function use_skill(name: "pull"): Promise<PullSkillResult>;
 
   /**
    * Skills expecting a target will default to the current target if none is explicitely specified.

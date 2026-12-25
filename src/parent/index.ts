@@ -1,7 +1,8 @@
 import { BankPacksInfos } from "../bank";
 import { CharacterEntityCXInfos } from "../entities/character-entity";
 import { CharacterEntity, MonsterEntity, NpcEntity, TradeSlotType } from "../entity";
-import { PartyCharacter } from "../functions";
+import { PartyCharacter, SetItemTitleResult } from "../functions";
+import { ItemInfo, ItemInfoPValues } from "../items";
 import {
   ClassKey,
   GDropList,
@@ -130,6 +131,11 @@ declare global {
     render_computer(): string | undefined;
 
     open_chest(id: string | number): Promise<void>;
+    set_item_title(
+      num: number,
+      title: ItemInfoPValues | string,
+      seen?: ItemInfo | null
+    ): Promise<SetItemTitleResult>;
     d_text(message: string, entity: CharacterEntity, args?: { color: string }): void;
 
     X: {

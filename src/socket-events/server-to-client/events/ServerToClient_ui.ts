@@ -53,10 +53,32 @@ export type ServerToClient_ui_rspeed = {
 };
 
 export type ServerToClient_ui_aoe = {
-  type: "stomp" | "agitate" | "scare";
+  type: "stomp" | "agitate" | "scare" | "command" | "pull";
   name: string;
   ids: Array<string>;
 };
+
+export type ServerToClient_ui_intervene = {
+  type: "intervene";
+  name: string;
+  to: string;
+  ids: Array<string>;
+};
+
+export type ServerToClient_ui_reindeer =
+  | {
+      type: "reindeer";
+      stage: "hurt" | "healed";
+      id: string;
+      x: number;
+      y: number;
+    }
+  | {
+      type: "reindeer";
+      stage: "warmer";
+      id: string;
+      quarter: number;
+    };
 
 export type ServerToClient_ui =
   | ServerToClient_ui_buy_sell
@@ -65,4 +87,6 @@ export type ServerToClient_ui =
   | ServerToClient_ui_massproduction
   | ServerToClient_ui_mluck
   | ServerToClient_ui_aoe
+  | ServerToClient_ui_intervene
+  | ServerToClient_ui_reindeer
   | ServerToClient_ui_rspeed;

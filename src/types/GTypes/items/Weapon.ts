@@ -102,7 +102,9 @@ export type WeaponKey =
   | "weaver" // Bow of the Weaver
   | "woodensword" // Wooden Sword
   | "worldrootcrook" // Worldroot Crook
-  | "xmace"; // Merry Mace
+  | "xmace" // Merry Mace
+  | "starlightmace" // Starlight Scepter
+  | "verdicthammer"; // Verdict Hammer
 
 export interface GWeapon {
   a?: boolean | number;

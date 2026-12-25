@@ -15,7 +15,8 @@ export type ShieldKey =
   | "tigershield" // Shield of the Tiger
   | "turtleshard" // Turtle Shard
   | "wshield" // Wooden Shield
-  | "xshield"; // Shield X
+  | "xshield" // Shield X
+  | "lodestaraegis"; // Lodestar Aegis
 
 export interface GShield {
   ability?: ItemAbility;

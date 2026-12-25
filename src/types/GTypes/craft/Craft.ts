@@ -147,7 +147,11 @@ export type CraftKey =
   | "witchlightmantle"
   | "witchparcel"
   | "wshoes"
-  | "xbox";
+  | "xbox"
+  | "frostquiver"
+  | "lodestaraegis"
+  | "verdicthammer"
+  | "wintercoat";
 
 export interface GCraft {
   cost: number;

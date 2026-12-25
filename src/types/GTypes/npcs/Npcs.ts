@@ -193,6 +193,7 @@ export type NpcName =
   | "Mine Heathcliff"
   | "Mr. Dworf"
   | "Mr. Rich"
+  | "Neris"
   | "New Year Tree"
   | "Pete"
   | "Pink"

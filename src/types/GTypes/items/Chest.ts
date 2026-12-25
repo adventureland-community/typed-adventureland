@@ -38,7 +38,8 @@ export type ChestKey =
   | "warpvest" // Warp Vest
   | "wattire" // Wanderer's Attire
   | "xarmor" // Darkforge Armor
-  | "xmassweater"; // Xmas Sweater
+  | "xmassweater" // Xmas Sweater
+  | "wintercoat"; // Polar Fur Coat
 
 export interface GChest {
   a?: number | boolean;

@@ -92,7 +92,10 @@ export type ConditionKey =
   | "stonebreak" // Crumbling
   | "sundered" // Sundered
   | "hexed" // Hexed
-  | "rising"; // Rising
+  | "rising" // Rising
+  | "compelled" // Compelled
+  | "warded"; // Warded
+
 export interface GCondition {
   armor?: number;
   attr0?: string;
@@ -133,6 +136,7 @@ export interface GCondition {
   output?: number;
   pcourage?: number;
   persistent?: boolean;
+  phases?: Array<[number, number, number]>;
   potionsm?: number;
   reflection?: number;
   resistance?: number;

@@ -2,7 +2,7 @@ import { CharacterEntity } from "./entities/character-entity";
 import { MonsterEntity } from "./entities/monster-entity";
 import { SlotType, TradeSlotType } from "./entities/slots";
 import { Entity } from "./entity";
-import { ItemInfo, TradeWant } from "./items";
+import { ItemInfo, ItemInfoPValues, TradeWant } from "./items";
 import { IPosition, PositionReal, PositionSmart, ICoordReal } from "./position";
 import type { WitchCipherInfo } from "./parent/sevent-info";
 import { JoinableEventKey } from "./types/GTypes/events";
@@ -17,6 +17,16 @@ export interface CanStackArgs {
   /** If true, will ignore the pvp flag. For an example, see bank_store. */
   ignore_pvp?: boolean;
 }
+
+export type SetItemTitleResult = {
+  response: "data";
+  place: "item_title";
+  success: true;
+  num: number;
+  title: ItemInfoPValues | string;
+  cost: number;
+  changed: boolean;
+};
 
 export {};
 // TODO: ALL of theese types need to be validated and verified. and potentially extracted out into meaningfull files
@@ -114,16 +124,7 @@ declare global {
   // TODO: Change the "any" to the promise that this function returns
   function attack(target: Entity): Promise<any>;
 
-  /**
-   * Buy an item from an NPC. This function can buy things with gold or shells.
-   * @param item The name of the item you wish to purchase (`G.items`)
-   * @param quantity How many items to buy. The default is to buy one item
-   */
-  // TODO: Change the "any" to the promise that this function returns
-  function buy(
-    item: ItemKey,
-    quantity?: number
-  ): Promise<{
+  export type BuyGoldSuccessResponse = {
     cost: number;
     num: number;
     name: ItemKey;
@@ -131,23 +132,45 @@ declare global {
     success: true;
     response: "buy_success";
     place: "buy";
-  }>;
+  };
+
+  export type BuyShellsSuccessResponse = {
+    success: true;
+    place: "buy_with_cash";
+    response: "shell_purchase_complete";
+    name: ItemKey;
+    quantity: number;
+    request_id: string;
+    cost: number;
+  };
+
+  /**
+   * Buy an item from an NPC. This function can buy things with gold or shells.
+   * @param item The name of the item you wish to purchase (`G.items`)
+   * @param quantity How many items to buy. The default is to buy one item
+   */
+  function buy(
+    item: ItemKey,
+    quantity?: number
+  ): Promise<BetterUXWrapper<BuyGoldSuccessResponse | BuyShellsSuccessResponse>>;
 
   /**
    * Buy an item from an NPC using only gold. If you want to buy things with shells, use `buy_with_shells`.
    * @param item The name of the item you wish to purchase (`G.items`)
    * @param quantity How many items to buy. The default is to buy one item
    */
-  // TODO: Change the "any" to the promise that this function returns
-  function buy_with_gold(item: ItemKey, quantity?: number): Promise<any>;
+  function buy_with_gold(item: ItemKey, quantity?: number): Promise<BuyGoldSuccessResponse>;
 
   /**
    * Buy an item from an NPC using only shells. If you want to buy things with gold, use `buy_with_gold`
    * @param item The name of the item you wish to purchase (`G.items`)
    * @param quantity How many items to buy. The default is to buy one item
    */
-  // TODO: Change the "any" to the promise that this function returns
-  function buy_with_shells(item: ItemKey, quantity?: number): Promise<any>;
+  function buy_with_shells(
+    item: ItemKey,
+    quantity?: number,
+    timeout_ms?: number
+  ): Promise<BuyShellsSuccessResponse>;
 
   /**
    * Check if you can attack the given target. This function also checks status conditions by calling `parent.is_disabled(character)` which checks statuses such as `rip` and `stunned`.
@@ -830,6 +853,15 @@ declare global {
    * Settles on `game_response` (`blessed` / `blessed_fail`).
    */
   function bless_server(timeout_ms?: number): Promise<unknown>;
+  /**
+   * At Neris (`titlekeeper` in desertland): select a title already saved in `item.ps`.
+   * Costs `G.npcs.titlekeeper.cost` gold only when `changed` is true.
+   */
+  function set_item_title(
+    num: number,
+    title: ItemInfoPValues | string
+  ): Promise<SetItemTitleResult>;
+
   /** Locksmith: lock an item (`l: "l"`) so it can't be sold/destroyed ordinarily. Costs gold; requires proximity. */
   function lock_item(num: number): Promise<unknown>;
   /**

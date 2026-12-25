@@ -280,7 +280,12 @@ export type MonsterName =
   | "Mimic"
   | "Moth Keeper"
   | "Pale Dino"
-  | "Rime Djinn";
+  | "Rime Djinn"
+  | "Gargoyle"
+  | "Ghoul"
+  | "Headless Horseman"
+  | "Jack-o Walker"
+  | "Zombie";
 
 export type GMonsterAbilities = {
   anger?: {
@@ -453,6 +458,13 @@ export interface GMonster {
   range: number;
   rbuff?: ConditionKey;
   reflection?: number;
+  /** Frozen Reindeer Rescue tuning (Holiday Season). */
+  rescue?: {
+    start: number;
+    drain: number;
+    floor: number;
+    color: string;
+  };
   resistance?: number;
   respawn: number;
   respawn_as?: MonsterKey;

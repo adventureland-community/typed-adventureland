@@ -25,6 +25,7 @@ export interface GCape {
   armor?: number;
   cave?: {
     attack: number;
+    damage?: number;
     lifesteal: number;
   };
   /** An array of classes that can use this item. */

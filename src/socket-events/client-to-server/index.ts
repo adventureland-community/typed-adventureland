@@ -5,6 +5,7 @@ import type {
   ClientToServer_bet,
   ClientToServer_booster,
   ClientToServer_buy,
+  ClientToServer_buy_with_cash,
   ClientToServer_cm,
   ClientToServer_compound,
   ClientToServer_craft,
@@ -24,6 +25,7 @@ import type {
   ClientToServer_heal,
   ClientToServer_imove,
   ClientToServer_interaction,
+  ClientToServer_item_title,
   ClientToServer_join,
   ClientToServer_join_giveaway,
   ClientToServer_leave,
@@ -75,6 +77,7 @@ export interface ClientToServerEvents {
   bet: ClientToServer_bet;
   booster: ClientToServer_booster;
   buy: ClientToServer_buy;
+  buy_with_cash: ClientToServer_buy_with_cash;
   cm: ClientToServer_cm;
   compound: ClientToServer_compound;
   craft: ClientToServer_craft;
@@ -94,6 +97,7 @@ export interface ClientToServerEvents {
   heal: ClientToServer_heal;
   imove: ClientToServer_imove;
   interaction: ClientToServer_interaction;
+  item_title: ClientToServer_item_title;
   join_giveaway: ClientToServer_join_giveaway;
   join: ClientToServer_join;
   leave: ClientToServer_leave;

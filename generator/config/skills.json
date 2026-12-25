@@ -3,10 +3,12 @@
   "groupKey": null,
   "nameOverride": {},
   "overrides": {
-    "damage_type": "DamageType"
+    "damage_type": "DamageType",
+    "offhand_type": "OffhandType"
   },
   "imports": {
-    "DamageType": "../../../entity"
+    "DamageType": "../../../entity",
+    "OffhandType": "../items/index"
   },
   "extractedTypes": {},
   "description": {}

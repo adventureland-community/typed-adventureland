@@ -4,8 +4,9 @@ import type { DismantleKey } from "../dismantle/Dismantle";
 import type { ItemKey } from "../items/index";
 import type { ProjectileKey } from "../projectiles/Projectiles";
 import type { ThrowKey } from "../items/Throw";
-import type { WeaponType } from "../items/index";
+import type { WeaponType, OffhandType } from "../items/index";
 import type { StatType } from "../../../items";
+import type { Attribute } from "../../../entities/attributes";
 import type { DamageType, SlotType } from "../../../entity";
 
 export type SkillKey =
@@ -140,10 +141,16 @@ export type SkillKey =
   | "spotlight" // Spotlight
   | "superjump" // Super Jump
   | "wiggle" // Wiggle
-  | "sinisterlaugh"; // Sinister Laugh
+  | "sinisterlaugh" // Sinister Laugh
+  | "command" // Command
+  | "intervene" // Intervene
+  | "pull"; // Pull
+
 export interface GSkill {
   action?: string;
   apiercing?: number;
+  armor_cap?: number;
+  armor_multiplier?: number;
   aura?: boolean;
   class?: ClassKey[];
   code?: boolean | string;
@@ -153,10 +160,12 @@ export interface GSkill {
   condition_damage?: number;
   consume?: ItemKey;
   cooldown?: number;
+  cooldown_group?: string;
   cooldown_multiplier?: number;
   damage?: number;
   damage_multiplier?: number;
   damage_type?: DamageType;
+  default_state?: string;
   duration?: number;
   duration_max?: number;
   duration_min?: number;
@@ -164,6 +173,7 @@ export interface GSkill {
   emote?: string;
   explanation?: string;
   exclusive_condition?: ConditionKey;
+  fixed_range?: boolean;
   global?: boolean;
   heal?: boolean;
   hostile?: boolean;
@@ -171,15 +181,22 @@ export interface GSkill {
   kill_buff?: ConditionKey;
   level?: number;
   levels?: Array<[number, number]>;
+  link_range?: number;
   list?: boolean;
   max?: number;
+  max_targets?: number;
   merchant_use?: boolean;
+  monster?: boolean;
   monsters?: boolean;
   mp?: number;
+  mp_return_levels?: Array<[number, number]>;
   multi?: boolean;
   name: string;
   negative?: [DismantleKey];
+  no_reflection?: boolean;
+  no_self?: boolean;
   nprop?: [SkillKey, string];
+  offhand_type?: OffhandType;
   output?: number;
   party?: boolean;
   passive?: boolean;
@@ -191,9 +208,11 @@ export interface GSkill {
   range?: number;
   range_bonus?: number;
   range_multiplier?: number;
+  rank_levels?: number[];
   ratio?: number;
   requirements?: Partial<Record<StatType, number>>;
   reuse_cooldown?: number;
+  rpiercing?: number;
   set_speed?: number;
   share?: SkillKey;
   skin?: string;
@@ -203,7 +222,16 @@ export interface GSkill {
   stack_bonus_cap?: number;
   /** Pure damage per Rogue stack on the target (Purify). */
   stack_damage?: number;
+  states?: Record<
+    string,
+    {
+      name: string;
+      condition: ConditionKey;
+      values: Partial<Record<StatType | Attribute, number[]>>;
+    }
+  >;
   target?: boolean | string;
+  targets?: number;
   toggle?: boolean;
   type?: string;
   ui?: boolean;

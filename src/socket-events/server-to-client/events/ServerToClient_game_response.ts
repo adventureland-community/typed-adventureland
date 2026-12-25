@@ -1,7 +1,7 @@
 import { BankPackTypeItemsOnly } from "../../../bank";
 import { SlotType } from "../../../entity";
 import { ItemKey, MonsterKey, SkillKey } from "../../../G";
-import { ItemInfo } from "../../../items";
+import { ItemInfo, ItemInfoPValues } from "../../../items";
 import { ServerToClient_action_projectile } from "./ServerToClient_action";
 
 export type AttackFailedGRDataObject = {
@@ -347,6 +347,76 @@ export type UpgradeCompoundGRDataObject = {
   num: number;
 };
 
+export type ItemTitleFailureReason =
+  | "invalid"
+  | "cant_in_bank"
+  | "distance"
+  | "no_item"
+  | "item_blocked"
+  | "item_changed"
+  | "gold_not_enough"
+  | "title_not_unlocked"
+  | string;
+
+export type ItemTitleGRDataObject =
+  | {
+      response: "data";
+      place: "item_title";
+      success: true;
+      num: number;
+      title: ItemInfoPValues | string;
+      cost: number;
+      changed: boolean;
+    }
+  | {
+      response: "data";
+      place: "item_title";
+      failed: true;
+      reason: ItemTitleFailureReason;
+    };
+
+export type ShellPurchaseGRDataObject =
+  | {
+      response: "shell_purchase_complete";
+      place?: "buy_with_cash";
+      success?: true;
+      name: ItemKey;
+      quantity: number;
+      request_id?: string;
+      cost: number;
+    }
+  | {
+      response: "shell_purchase_failed";
+      place?: "buy_with_cash";
+      failed?: true;
+      reason: string;
+      name: ItemKey;
+      quantity: number;
+      request_id?: string;
+    };
+
+export type PaladinPullGRDataObject =
+  | {
+      response: "data";
+      place: "intervene";
+      success: true;
+      target: string;
+      ids: string[];
+    }
+  | {
+      response: "data";
+      place: "command" | "pull";
+      success: true;
+      ids: string[];
+    }
+  | {
+      response: "invalid_target" | "non_friendly_target" | "no_target";
+      place: "intervene" | "command" | "pull";
+      failed: true;
+      reason?: string;
+      id?: string;
+    };
+
 export type GameResponseDataObject =
   | AttackFailedGRDataObject
   | BankOPXGRDataObject
@@ -390,7 +460,10 @@ export type GameResponseDataObject =
   | BankGoldMoveGRDataObject
   | BankSwapGRDataObject
   | BankNewPackGRDataObject
-  | BankNewPackFailedGRDataObject;
+  | BankNewPackFailedGRDataObject
+  | ItemTitleGRDataObject
+  | ShellPurchaseGRDataObject
+  | PaladinPullGRDataObject;
 
 export type GameResponseDataString =
   | "bank_restrictions"

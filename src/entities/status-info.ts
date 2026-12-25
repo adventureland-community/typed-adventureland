@@ -78,6 +78,21 @@ export type StatusInfo = {
     f: string;
     ms: number;
   };
+  /**
+   * Active Frozen debuff. On players, Freeze Resistance weakens Frozen from
+   * wild (unowned) monsters once `full_ms` reaches 0.
+   */
+  frozen?: {
+    ms: number;
+    /** Remaining ms of full-strength Frozen (from players / owned sources). */
+    full_ms?: number;
+    /** 0..1 strength multiplier applied to wild-monster Frozen after Freeze Resistance. */
+    monster_strength?: number;
+    /** Effective speed penalty (negative). */
+    speed?: number;
+    /** Effective frequency multiplier (0.3..1). */
+    frequencym?: number;
+  };
   hopsickness?: {
     duration: number;
     ms: number;
@@ -128,6 +143,12 @@ export type StatusInfo = {
   };
   warcry?: {
     f: string;
+    ms: number;
+  };
+  /** Paladin Intervene protection (+200 Armor and Resistance for 3s). */
+  warded?: {
+    /** Paladin character name that applied Warded. */
+    f?: string;
     ms: number;
   };
   xshotted?: {

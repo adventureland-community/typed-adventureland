@@ -35,7 +35,8 @@ export type HelmetKey =
   | "tigerhelmet" // Helmet of the Tiger
   | "wcap" // Wanderer's Cap
   | "xhelmet" // Darkforge Helmet
-  | "xmashat"; // Xmas Hat
+  | "xmashat" // Xmas Hat
+  | "icecrown"; // Ice Golem's Crown
 
 export interface GHelmet {
   a?: number | boolean;
@@ -61,6 +62,7 @@ export interface GHelmet {
   extra_stat?: number;
   firesistance?: number;
   for?: number;
+  fzresistance?: number;
   /** Cost of the item in gold, if an NPC were to sell this item. */
   g: number;
   /** The first number refers to what level the item begins being `high` grade, the second for `rare`. */
@@ -119,6 +121,7 @@ export interface GHelmet {
     dreturn?: number;
     evasion?: number;
     for?: number;
+    hp?: number;
     int?: number;
     mp?: number;
     reflection?: number;

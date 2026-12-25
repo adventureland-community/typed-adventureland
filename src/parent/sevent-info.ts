@@ -184,6 +184,8 @@ export type SEventsInfos = {
   /** read more https://adventure.land/docs/ref/event-holidayseason */
   holidayseason: boolean;
   grinch: SMonsterEventWithCoordinates;
+  /** Frozen Reindeer Rescue at Santa's camp during Holiday Season. */
+  rudolph?: SMonsterEventWithCoordinates;
   /** snowman spawns more often during holiday season */
   snowman: SMonsterEventWithCoordinates;
 

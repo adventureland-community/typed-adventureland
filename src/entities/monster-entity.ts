@@ -41,6 +41,13 @@ export interface MonsterEntity extends EntityBase {
 
   buttonMode: boolean;
 
+  /** Cave of Many Dreams actor metadata (neutral/ally actors are skipped by `get_nearest_monster`). */
+  cave?: {
+    room: number | string;
+    side: "neutral" | "ally" | "victim" | "hostile" | string;
+    citizen: boolean;
+  };
+
   /** Does coop rules apply */
   cooperative?: boolean;
   cskin: string;
@@ -48,7 +55,7 @@ export interface MonsterEntity extends EntityBase {
   cxc?: {};
   damage_type: DamageType;
   /** true when the monster is defeated
-   * "dead" can have string values too, such as "map" / "vision"
+   * "dead" can have string values too, such as "map" / "vision" / "rescued"
    * Indicating the reason why the monster is as good as dead to you.
    */
   dead?: boolean | string;

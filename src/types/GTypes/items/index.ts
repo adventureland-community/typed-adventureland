@@ -228,6 +228,7 @@ export type GItem = BetterUXWrapper<GItemRaw>;
 export type ItemAbility =
   | "burn"
   | "charm"
+  | "command"
   | "fanofknives"
   | "freeze"
   | "frenzy"
@@ -236,6 +237,7 @@ export type ItemAbility =
   | "poison"
   | "poke"
   | "power"
+  | "pull"
   | "restore_mp"
   | "scare"
   | "secondchance"
