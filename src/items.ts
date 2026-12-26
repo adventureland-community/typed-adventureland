@@ -16,6 +16,12 @@ declare global {
    * @example item_properties(character.items[0])
    */
   function item_properties(item: ItemInfo): ItemProperties | null;
+
+  /**
+   * Calculates the NPC value of an item.
+   * @example item_value(character.items[0])
+   */
+  function item_value(item: ItemInfo | null | undefined): number;
 }
 
 /**
