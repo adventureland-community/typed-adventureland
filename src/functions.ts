@@ -599,6 +599,12 @@ declare global {
   /** Used to leave jail, cyberland and maybe others. */
   function leave(): Promise<unknown>;
 
+  /** Teleports the character to town. */
+  function town(): Promise<TownResult>;
+
+  /** Interacts with a named NPC or world object (e.g. "monsterhunt", "newyear_tree", "the_lever", "cavalry"). */
+  function interact(name: string, timeout_ms?: number): Promise<InteractResult>;
+
   function upgrade(
     item_slot: number,
     scroll_slot: number,
@@ -1062,4 +1068,18 @@ export interface PartyCharacter {
     head?: string;
     hair?: string;
   };
+}
+
+export interface TownResult {
+  success?: boolean;
+  failed?: boolean;
+  reason?: string;
+}
+
+export interface InteractResult {
+  started?: boolean;
+  completed?: boolean;
+  failed?: boolean;
+  reason?: string;
+  received_token?: boolean;
 }

@@ -148,6 +148,7 @@ export interface GMap {
   mount?: boolean;
   name: string;
   no_bounds?: boolean;
+  no_town?: boolean;
   npcs: Array<{
     position?: [x: number, y: number] | [number, number, number];
     id: NpcKey;
